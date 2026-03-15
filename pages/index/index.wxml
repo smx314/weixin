@@ -1,0 +1,152 @@
+<!--index.wxml-->
+<view class="index-container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar"></view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <view class="header-content">
+      <image class="logo" src="/assets/logo.png" mode="aspectFill"/>
+      <view class="header-text">
+        <text class="shop-title">宋氏集团商城</text>
+        <text class="shop-subtitle">科技引领未来</text>
+      </view>
+      <view class="header-actions">
+        <view class="notification-icon">🔔</view>
+        <view class="cart-icon" bindtap="goToCart">🛒</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-container">
+    <view class="search-bar-dark">
+      <view class="search-icon">🔍</view>
+      <input class="search-input-dark" placeholder="搜索你想要的商品" />
+      <view class="voice-search">🎤</view>
+    </view>
+  </view>
+
+  <!-- Banner轮播区 -->
+  <view class="banner-container">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500" circular="{{true}}">
+      <swiper-item>
+        <view class="banner-dark">
+          <image class="banner-img" src="/assets/banner_bg.jpg" mode="aspectFill"/>
+          <view class="banner-overlay">
+            <view class="banner-content">
+              <view class="banner-title">宋氏集团</view>
+              <view class="banner-subtitle">科技引领未来</view>
+              <view class="banner-desc">专业的环保科技解决方案</view>
+              <button class="banner-btn" bindtap="onBannerBtnTap" data-action="experience">立即体验</button>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+      <swiper-item>
+        <view class="banner-dark">
+          <image class="banner-img" src="/assets/banner_bg.png" mode="aspectFill"/>
+          <view class="banner-overlay">
+            <view class="banner-content">
+              <view class="banner-title">智能设备</view>
+              <view class="banner-subtitle">高效净化</view>
+              <view class="banner-desc">先进的智能净化技术</view>
+              <button class="banner-btn" bindtap="onBannerBtnTap" data-action="learn">了解更多</button>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 快捷功能区 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToAllProducts">
+      <view class="action-icon">📦</view>
+      <text class="action-text">全部商品</text>
+    </view>
+    <view class="action-item" bindtap="goToDesign">
+      <view class="action-icon">🎨</view>
+      <text class="action-text">定制设计</text>
+    </view>
+    <view class="action-item" bindtap="goToGuide">
+      <view class="action-icon">📖</view>
+      <text class="action-text">使用指南</text>
+    </view>
+    <view class="action-item" bindtap="goToContact">
+      <view class="action-icon">💬</view>
+      <text class="action-text">在线客服</text>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">🔥 热门推荐</view>
+      <view class="section-more" bindtap="goToAllProducts">查看更多 ></view>
+    </view>
+    <scroll-view class="product-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="product-list">
+        <view class="product-card-dark" bindtap="onProductDetailTap" data-id="1">
+          <view class="product-badge">热销</view>
+          <image class="product-img-dark" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80" mode="aspectFill"/>
+          <view class="product-info">
+            <view class="product-name">复合菌剂</view>
+            <view class="product-desc">高效环保净化剂</view>
+            <view class="product-price-row">
+              <text class="product-price">¥1980</text>
+              <text class="product-original-price">¥2580</text>
+            </view>
+            <view class="product-rating">
+              <text class="stars">⭐⭐⭐⭐⭐</text>
+              <text class="rating-text">4.9</text>
+            </view>
+          </view>
+        </view>
+        <view class="product-card-dark" bindtap="onProductDetailTap" data-id="2">
+          <view class="product-badge new">新品</view>
+          <image class="product-img-dark" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=500&q=80" mode="aspectFill"/>
+          <view class="product-info">
+            <view class="product-name">智能设备</view>
+            <view class="product-desc">AI智能净化系统</view>
+            <view class="product-price-row">
+              <text class="product-price">¥4800</text>
+              <text class="product-original-price">¥5200</text>
+            </view>
+            <view class="product-rating">
+              <text class="stars">⭐⭐⭐⭐⭐</text>
+              <text class="rating-text">4.8</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- LiAir系列 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">⚡ LiAir 系列</view>
+      <view class="section-more" bindtap="goToAllProducts">查看更多 ></view>
+    </view>
+    <view class="product-grid">
+      <view class="product-card-grid" bindtap="onProductDetailTap" data-id="3">
+        <image class="product-img-grid" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=500&q=80" mode="aspectFill"/>
+        <view class="product-info-grid">
+          <view class="product-name">LiAir 100</view>
+          <view class="product-price">¥1480</view>
+        </view>
+      </view>
+      <view class="product-card-grid" bindtap="onProductDetailTap" data-id="4">
+        <image class="product-img-grid" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&q=80" mode="aspectFill"/>
+        <view class="product-info-grid">
+          <view class="product-name">LiAir 200</view>
+          <view class="product-price">¥610</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部间距 -->
+  <view class="bottom-space"></view>
+</view>

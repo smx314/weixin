@@ -1,0 +1,51 @@
+<!--pages/order/order.wxml-->
+<view class="order-container">
+  <!-- 顶部Tab切换 -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === index ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="index" bindtap="switchTab" data-index="{{index}}">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view scroll-y class="order-list">
+    <block wx:if="{{filteredOrders.length > 0}}">
+      <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id" bindtap="viewOrderDetail" data-order-id="{{item.id}}">
+        <view class="card-header">
+          <text class="order-id">订单号: {{item.id}}</text>
+          <text class="status {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <view class="order-time">
+          <text class="time-text">{{item.createTime}}</text>
+        </view>
+        <view class="product-info">
+          <image class="product-image" src="{{item.productImage}}" mode="aspectFill"></image>
+          <view class="product-details">
+            <text class="product-name">{{item.productName}}</text>
+            <text class="product-spec">规格: {{item.productSpec}}</text>
+            <text class="refund-reason" wx:if="{{item.refundReason}}">退款原因: {{item.refundReason}}</text>
+          </view>
+          <view class="price-section">
+            <text class="price">¥{{item.price}}</text>
+            <text class="quantity">x{{item.quantity}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <text class="total">总计: ¥{{item.total}}</text>
+          <view class="actions">
+            <button class="btn primary" wx:if="{{item.status === 'pending_payment'}}" bindtap="goToPayment" data-order-id="{{item.id}}" catchtap="true">去支付</button>
+            <button class="btn primary" wx:if="{{item.status === 'pending_receipt'}}" bindtap="confirmReceipt" data-order-id="{{item.id}}" catchtap="true">确认收货</button>
+            <button class="btn secondary" wx:if="{{item.status === 'pending_receipt' || item.status === 'completed'}}" bindtap="applyRefund" data-order-id="{{item.id}}" catchtap="true">申请退款</button>
+            <button class="btn secondary" wx:if="{{item.status === 'completed'}}" bindtap="buyAgain" data-order-id="{{item.id}}" catchtap="true">再次购买</button>
+            <button class="btn ghost" wx:if="{{item.status === 'refund'}}" disabled="true">退款处理中</button>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:else>
+      <view class="empty-icon">📦</view>
+      <text class="empty-text">暂无相关订单</text>
+      <text class="empty-desc">快去选购心仪的商品吧</text>
+    </view>
+  </scroll-view>
+</view> 

@@ -1,0 +1,170 @@
+<!--pages/experience/experience.wxml-->
+<view class="experience-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">智能体验中心</view>
+    <view class="header-desc">体验宋氏集团环保科技的智能解决方案</view>
+  </view>
+
+  <!-- 体验步骤 -->
+  <view class="steps-container">
+    <view class="step-item {{item.status}}" wx:for="{{experienceSteps}}" wx:key="id">
+      <view class="step-icon">{{item.icon}}</view>
+      <view class="step-content">
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-desc">{{item.desc}}</view>
+      </view>
+      <view class="step-status" wx:if="{{item.status === 'completed'}}">✓</view>
+    </view>
+  </view>
+
+  <!-- 环境检测区域 -->
+  <view class="detection-section" wx:if="{{currentStep === 0}}">
+    <view class="section-title">环境检测</view>
+    
+    <view class="detection-card" wx:if="{{!detectionComplete}}">
+      <view class="detection-icon">🌍</view>
+      <view class="detection-text" wx:if="{{!isDetecting}}">
+        <text class="detection-title">开始智能环境检测</text>
+        <text class="detection-desc">我们将检测您当前环境的空气质量状况</text>
+        <button class="start-btn" bindtap="startDetection">开始检测</button>
+      </view>
+      
+      <view class="detection-progress" wx:if="{{isDetecting}}">
+        <view class="progress-icon">🔄</view>
+        <text class="progress-text">正在检测环境数据...</text>
+        <view class="progress-bar">
+          <view class="progress-fill"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 检测结果 -->
+    <view class="detection-result" wx:if="{{detectionComplete}}">
+      <view class="result-header">
+        <text class="result-title">检测完成</text>
+        <text class="air-quality {{detectionData.airQualityLevel}}">{{detectionData.airQuality}}</text>
+      </view>
+      
+      <view class="result-data">
+        <view class="data-item">
+          <text class="data-label">PM2.5</text>
+          <text class="data-value">{{detectionData.pm25}} μg/m³</text>
+        </view>
+        <view class="data-item">
+          <text class="data-label">PM10</text>
+          <text class="data-value">{{detectionData.pm10}} μg/m³</text>
+        </view>
+        <view class="data-item">
+          <text class="data-label">湿度</text>
+          <text class="data-value">{{detectionData.humidity}}%</text>
+        </view>
+        <view class="data-item">
+          <text class="data-label">温度</text>
+          <text class="data-value">{{detectionData.temperature}}°C</text>
+        </view>
+      </view>
+      
+      <button class="restart-btn" bindtap="restartDetection">重新检测</button>
+    </view>
+  </view>
+
+  <!-- 方案推荐区域 -->
+  <view class="recommendation-section" wx:if="{{currentStep === 1}}">
+    <view class="section-title">智能推荐方案</view>
+    <view class="recommendation-desc">根据您的环境检测结果，我们为您推荐以下解决方案：</view>
+    
+    <view class="product-recommendations">
+      <view class="recommend-item" wx:for="{{recommendedProducts}}" wx:key="id">
+        <image class="recommend-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="recommend-info">
+          <view class="recommend-name">{{item.name}}</view>
+          <view class="recommend-desc">{{item.desc}}</view>
+          <view class="recommend-effectiveness">净化效果：{{item.effectiveness}}</view>
+          <view class="recommend-price">¥{{item.price}}</view>
+        </view>
+        <view class="recommend-actions">
+          <button class="view-detail-btn" bindtap="viewProductDetail" data-product-id="{{item.id}}">查看详情</button>
+          <button class="buy-now-btn" bindtap="buyNow" data-product-id="{{item.id}}">立即购买</button>
+        </view>
+      </view>
+    </view>
+    
+    <view class="step-actions">
+      <button class="prev-btn" bindtap="prevStep">上一步</button>
+      <button class="next-btn" bindtap="nextStep">下一步</button>
+    </view>
+  </view>
+
+  <!-- 效果预览区域 -->
+  <view class="preview-section" wx:if="{{currentStep === 2}}">
+    <view class="section-title">效果预览</view>
+    
+    <view class="preview-comparison">
+      <view class="comparison-item">
+        <view class="comparison-title">使用前</view>
+        <view class="comparison-chart before">
+          <view class="chart-bar" style="height: {{detectionData.pm25}}%"></view>
+          <text class="chart-label">PM2.5: {{detectionData.pm25}}</text>
+        </view>
+      </view>
+      
+      <view class="comparison-arrow">→</view>
+      
+      <view class="comparison-item">
+        <view class="comparison-title">预期效果</view>
+        <view class="comparison-chart after">
+          <view class="chart-bar" style="height: {{Math.floor(detectionData.pm25 * 0.2)}}%"></view>
+          <text class="chart-label">PM2.5: {{Math.floor(detectionData.pm25 * 0.2)}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="preview-benefits">
+      <view class="benefit-item">
+        <text class="benefit-icon">🌱</text>
+        <text class="benefit-text">空气质量提升80%</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">💨</text>
+        <text class="benefit-text">有害物质减少90%</text>
+      </view>
+      <view class="benefit-item">
+        <text class="benefit-icon">🏠</text>
+        <text class="benefit-text">室内环境更健康</text>
+      </view>
+    </view>
+    
+    <view class="step-actions">
+      <button class="prev-btn" bindtap="prevStep">上一步</button>
+      <button class="next-btn" bindtap="nextStep">选择产品</button>
+    </view>
+  </view>
+
+  <!-- 产品选择区域 -->
+  <view class="selection-section" wx:if="{{currentStep === 3}}">
+    <view class="section-title">选择您的解决方案</view>
+    
+    <view class="selection-products">
+      <view class="selection-item" wx:for="{{recommendedProducts}}" wx:key="id">
+        <image class="selection-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="selection-info">
+          <view class="selection-name">{{item.name}}</view>
+          <view class="selection-price">¥{{item.price}}</view>
+          <view class="selection-effectiveness">净化效果：{{item.effectiveness}}</view>
+        </view>
+        <button class="select-btn" bindtap="buyNow" data-product-id="{{item.id}}">选择此方案</button>
+      </view>
+    </view>
+    
+    <view class="contact-section">
+      <text class="contact-text">需要专业咨询？</text>
+      <button class="contact-btn" bindtap="contactService">联系客服</button>
+    </view>
+    
+    <view class="step-actions">
+      <button class="prev-btn" bindtap="prevStep">上一步</button>
+      <button class="restart-btn" bindtap="restartDetection">重新体验</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,187 @@
+<view class="allproducts-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="nav-back" bindtap="goBack">
+        <text class="back-icon">←</text>
+      </view>
+      <view class="nav-title">全部商品</view>
+      <view class="nav-actions">
+        <view class="nav-icon" bindtap="toggleSearch">🔍</view>
+        <view class="nav-icon" bindtap="goToCart">🛒</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section {{showSearch ? 'show' : ''}}">
+    <view class="search-bar">
+      <input class="search-input" 
+             placeholder="搜索商品名称、型号..." 
+             value="{{searchKeyword}}"
+             bindinput="onSearchInput"
+             bindconfirm="onSearchConfirm"/>
+      <view class="search-btn" bindtap="onSearchConfirm">搜索</view>
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-section">
+    <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="category-list">
+        <view class="category-item {{selectedCategory === '' ? 'active' : ''}}" 
+              bindtap="selectCategory" 
+              data-category="">
+          全部
+        </view>
+        <view class="category-item {{selectedCategory === 'bacteria' ? 'active' : ''}}" 
+              bindtap="selectCategory" 
+              data-category="bacteria">
+          复合菌剂
+        </view>
+        <view class="category-item {{selectedCategory === 'device' ? 'active' : ''}}" 
+              bindtap="selectCategory" 
+              data-category="device">
+          智能设备
+        </view>
+        <view class="category-item {{selectedCategory === 'liair' ? 'active' : ''}}" 
+              bindtap="selectCategory" 
+              data-category="liair">
+          LiAir系列
+        </view>
+        <view class="category-item {{selectedCategory === 'accessories' ? 'active' : ''}}" 
+              bindtap="selectCategory" 
+              data-category="accessories">
+          配件耗材
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 排序和筛选 -->
+  <view class="filter-section">
+    <view class="filter-item" bindtap="toggleSortMenu">
+      <text class="filter-text">{{sortText}}</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-item" bindtap="togglePriceFilter">
+      <text class="filter-text">价格</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-item" bindtap="toggleViewMode">
+      <text class="view-mode-icon">{{viewMode === 'grid' ? '☰' : '⊞'}}</text>
+    </view>
+  </view>
+
+  <!-- 排序菜单 -->
+  <view class="sort-menu {{showSortMenu ? 'show' : ''}}" bindtap="hideSortMenu">
+    <view class="sort-content" catchtap="stopPropagation">
+      <view class="sort-option {{sortType === 'default' ? 'active' : ''}}" 
+            bindtap="selectSort" 
+            data-type="default">
+        默认排序
+      </view>
+      <view class="sort-option {{sortType === 'price-asc' ? 'active' : ''}}" 
+            bindtap="selectSort" 
+            data-type="price-asc">
+        价格从低到高
+      </view>
+      <view class="sort-option {{sortType === 'price-desc' ? 'active' : ''}}" 
+            bindtap="selectSort" 
+            data-type="price-desc">
+        价格从高到低
+      </view>
+      <view class="sort-option {{sortType === 'sales' ? 'active' : ''}}" 
+            bindtap="selectSort" 
+            data-type="sales">
+        销量优先
+      </view>
+      <view class="sort-option {{sortType === 'rating' ? 'active' : ''}}" 
+            bindtap="selectSort" 
+            data-type="rating">
+        评分优先
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="products-section">
+    <view class="products-list {{viewMode}}">
+      <view class="product-item" 
+            wx:for="{{filteredProducts}}" 
+            wx:key="id"
+            bindtap="onProductDetailTap" 
+            data-id="{{item.id}}">
+        
+        <!-- 商品图片 -->
+        <view class="product-image-container">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill"/>
+          <view class="product-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+          <view class="product-favorite {{item.isFavorite ? 'active' : ''}}" 
+                bindtap="toggleFavorite" 
+                data-id="{{item.id}}"
+                catchtap="stopPropagation">
+            ❤️
+          </view>
+        </view>
+
+        <!-- 商品信息 -->
+        <view class="product-info">
+          <view class="product-name">{{item.name}}</view>
+          <view class="product-subtitle" wx:if="{{item.subtitle}}">{{item.subtitle}}</view>
+          
+          <view class="product-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="product-tag" wx:for="{{item.tags}}" wx:key="index" wx:for-item="tag">{{tag}}</text>
+          </view>
+
+          <view class="product-stats">
+            <view class="product-rating" wx:if="{{item.rating}}">
+              <text class="rating-stars">⭐</text>
+              <text class="rating-value">{{item.rating}}</text>
+            </view>
+            <view class="product-sales" wx:if="{{item.sales}}">已售{{item.sales}}</view>
+          </view>
+
+          <view class="product-price-section">
+            <view class="product-price">¥{{item.price}}</view>
+            <view class="product-original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</view>
+          </view>
+
+          <!-- 快速操作按钮 -->
+          <view class="product-actions" wx:if="{{viewMode === 'list'}}">
+            <button class="action-btn add-cart" 
+                    bindtap="addToCart" 
+                    data-id="{{item.id}}"
+                    catchtap="stopPropagation">
+              加购物车
+            </button>
+            <button class="action-btn buy-now" 
+                    bindtap="buyNow" 
+                    data-id="{{item.id}}"
+                    catchtap="stopPropagation">
+              立即购买
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <view class="load-more-btn" bindtap="loadMore">
+        <text wx:if="{{!loading}}">加载更多</text>
+        <text wx:else>加载中...</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredProducts.length === 0 && !loading}}">
+      <view class="empty-icon">📦</view>
+      <view class="empty-text">暂无相关商品</view>
+      <view class="empty-desc">试试其他搜索条件吧</view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

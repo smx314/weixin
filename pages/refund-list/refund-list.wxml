@@ -1,0 +1,88 @@
+<!--pages/refund-list/refund-list.wxml-->
+<view class="refund-list-container">
+  <!-- 状态筛选 -->
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="filter-tab {{currentTab === 0 ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="0">
+        <text>全部</text>
+      </view>
+      <view class="filter-tab {{currentTab === 1 ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="1">
+        <text>审核中</text>
+      </view>
+      <view class="filter-tab {{currentTab === 2 ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="2">
+        <text>已通过</text>
+      </view>
+      <view class="filter-tab {{currentTab === 3 ? 'active' : ''}}" 
+            bindtap="switchTab" data-tab="3">
+        <text>已拒绝</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款列表 -->
+  <view class="refund-list">
+    <view class="refund-item" wx:for="{{filteredRefunds}}" wx:key="id" 
+          bindtap="viewRefundDetail" data-refund="{{item}}">
+      <view class="refund-header">
+        <view class="refund-info">
+          <text class="refund-id">申请号：{{item.id}}</text>
+          <text class="refund-time">{{item.createTime}}</text>
+        </view>
+        <view class="refund-status {{item.status}}">
+          <text>{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="order-info">
+        <image class="product-image" src="{{item.orderDetail.productImage}}" mode="aspectFill"></image>
+        <view class="product-details">
+          <text class="product-name">{{item.orderDetail.productName}}</text>
+          <text class="product-spec">规格：{{item.orderDetail.productSpec}}</text>
+          <view class="refund-amount">
+            <text class="amount-label">退款金额：</text>
+            <text class="amount-value">¥{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="refund-details">
+        <view class="detail-item">
+          <text class="detail-label">退款类型：</text>
+          <text class="detail-value">{{item.refundType === 'refund' ? '仅退款' : '退款退货'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">退款原因：</text>
+          <text class="detail-value">{{item.reasonText}}</text>
+        </view>
+      </view>
+
+      <view class="refund-actions">
+        <button class="action-btn secondary" bindtap="viewRefundDetail" data-refund="{{item}}" catchtap="stopPropagation">
+          查看详情
+        </button>
+        <button class="action-btn primary" wx:if="{{item.status === 'pending'}}" 
+                bindtap="cancelRefund" data-refund="{{item}}" catchtap="stopPropagation">
+          取消申请
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredRefunds.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无退款记录</text>
+    <text class="empty-desc">您还没有申请过退款</text>
+  </view>
+</view>
+
+
+
+
+
+
+
+

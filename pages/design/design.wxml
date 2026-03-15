@@ -1,0 +1,23 @@
+<view class="design-container">
+  <view class="top-bar">
+    <button class="back-btn" bindtap="goHome">返回首页</button>
+    <button class="refresh-btn" bindtap="onRefresh">刷新</button>
+    <view class="welcome">欢迎来到方案设计页面</view>
+  </view>
+  <view class="page-header">方案设计</view>
+  <view class="page-desc">为您量身定制水体治理与检测的专业解决方案。</view>
+  <view class="section">
+    <view class="section-title">服务内容</view>
+    <view class="section-list">
+      <view class="section-item">• 现场调研与需求分析</view>
+      <view class="section-item">• 方案定制与技术选型</view>
+      <view class="section-item">• 预算与实施计划</view>
+    </view>
+  </view>
+  <view class="section">
+    <view class="section-title">联系我们</view>
+    <view class="section-list">
+      <view class="section-item">如需定制方案，请联系客服或提交您的需求。</view>
+    </view>
+  </view>
+</view> 

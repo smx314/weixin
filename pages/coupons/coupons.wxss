@@ -1,0 +1,374 @@
+/* pages/coupons/coupons.wxss */
+/* CSS变量定义 */
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --accent-color: #ff6b6b;
+  --bg-primary: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  --bg-secondary: rgba(255, 255, 255, 0.05);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #808080;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+  --border-radius-sm: 8rpx;
+  --border-radius-md: 12rpx;
+  --border-radius-lg: 16rpx;
+  --spacing-xs: 8rpx;
+  --spacing-sm: 12rpx;
+  --spacing-md: 16rpx;
+  --spacing-lg: 20rpx;
+  --spacing-xl: 24rpx;
+  --spacing-xxl: 32rpx;
+  --font-size-xs: 20rpx;
+  --font-size-sm: 24rpx;
+  --font-size-md: 28rpx;
+  --font-size-lg: 32rpx;
+  --font-size-xl: 36rpx;
+}
+
+.coupons-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.coupons-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tab切换 */
+.tabs {
+  display: flex;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20rpx);
+  border-bottom: 1rpx solid var(--border-color);
+  position: relative;
+  z-index: 1;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.tab-item:hover {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.tab-item.active {
+  color: var(--primary-color);
+  font-weight: bold;
+  text-shadow: 0 0 10rpx rgba(102, 126, 234, 0.5);
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 3rpx;
+  box-shadow: 0 0 10rpx rgba(102, 126, 234, 0.5);
+}
+
+/* 优惠券列表 */
+.coupons-list {
+  flex: 1;
+  padding: var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.coupon-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20rpx);
+  transition: all 0.3s ease;
+}
+
+.coupon-card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.4);
+}
+
+.coupon-card:active {
+  transform: translateY(-2rpx);
+}
+
+.coupon-card.expired {
+  background: linear-gradient(135deg, rgba(189, 195, 199, 0.3) 0%, rgba(149, 165, 166, 0.3) 100%);
+  box-shadow: var(--shadow-md);
+  opacity: 0.6;
+}
+
+.coupon-card::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  margin-right: -10rpx;
+  box-shadow: inset 0 0 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.coupon-card::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  background: var(--bg-primary);
+  border-radius: 50%;
+  margin-right: -10rpx;
+  margin-top: 40rpx;
+  box-shadow: inset 0 0 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.coupon-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 160rpx;
+  padding-right: var(--spacing-xl);
+  border-right: 2rpx dashed rgba(255, 255, 255, 0.3);
+}
+
+.coupon-amount {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: var(--spacing-xs);
+}
+
+.currency {
+  font-size: var(--font-size-sm);
+  margin-right: 4rpx;
+  opacity: 0.9;
+}
+
+.amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  text-shadow: 0 0 10rpx rgba(255, 255, 255, 0.3);
+}
+
+.coupon-condition {
+  font-size: var(--font-size-xs);
+  opacity: 0.9;
+}
+
+.coupon-right {
+  flex: 1;
+  padding-left: var(--spacing-xl);
+}
+
+.coupon-title {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 0 0 8rpx rgba(255, 255, 255, 0.2);
+}
+
+.coupon-desc {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.4;
+}
+
+.coupon-validity {
+  font-size: var(--font-size-xs);
+  opacity: 0.8;
+  margin-bottom: var(--spacing-xs);
+}
+
+.coupon-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-text {
+  font-size: var(--font-size-sm);
+  padding: 4rpx var(--spacing-sm);
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+}
+
+.status-text.available {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.8), rgba(56, 142, 60, 0.8));
+  box-shadow: 0 0 10rpx rgba(76, 175, 80, 0.3);
+}
+
+.status-text.used {
+  background: linear-gradient(135deg, rgba(158, 158, 158, 0.8), rgba(117, 117, 117, 0.8));
+  box-shadow: 0 0 10rpx rgba(158, 158, 158, 0.3);
+}
+
+.status-text.expired {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.8), rgba(211, 47, 47, 0.8));
+  box-shadow: 0 0 10rpx rgba(244, 67, 54, 0.3);
+}
+
+.coupon-use-btn {
+  position: absolute;
+  right: var(--spacing-xl);
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+  color: var(--primary-color);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 20rpx;
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  border: 1rpx solid rgba(102, 126, 234, 0.3);
+  backdrop-filter: blur(10rpx);
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.2);
+}
+
+.coupon-use-btn:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--text-primary);
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.4);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.empty-state {
+  text-align: center;
+  padding-top: 200rpx;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.5;
+  color: var(--text-tertiary);
+  animation: float 3s ease-in-out infinite;
+  text-shadow: 0 0 20rpx rgba(102, 126, 234, 0.3);
+}
+
+.empty-text {
+  display: block;
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 500;
+  text-shadow: 0 0 10rpx rgba(255, 255, 255, 0.1);
+}
+
+.empty-desc {
+  display: block;
+  font-size: var(--font-size-md);
+  color: var(--text-tertiary);
+  line-height: 1.4;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20rpx);
+  border-top: 1rpx solid var(--border-color);
+  position: relative;
+  z-index: 1;
+}
+
+.action-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 40rpx;
+  padding: var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+  box-shadow: var(--shadow-lg);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.action-btn:hover::before {
+  left: 100%;
+}
+
+.action-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 40rpx rgba(102, 126, 234, 0.4);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}

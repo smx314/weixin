@@ -1,0 +1,17 @@
+# 微信小程序 Git 忽略规则
+node_modules/
+miniprogram_npm/
+dist/
+*.log
+*.map
+
+# 微信开发者工具相关
+project.private.config.json
+.DS_Store
+.idea/
+.vscode/
+
+# 编译缓存
+.tmp/
+.temp/
+.cache/

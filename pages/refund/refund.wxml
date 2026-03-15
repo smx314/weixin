@@ -1,0 +1,272 @@
+<!--pages/refund/refund.wxml-->
+<view class="refund-container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="navigateBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">申请退款</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-section">
+    <view class="product-card">
+      <image class="product-image" src="{{orderDetail.productImage}}" mode="aspectFill"></image>
+      <view class="product-info">
+        <text class="product-name">{{orderDetail.productName}}</text>
+        <text class="product-price">¥{{orderDetail.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 赠送好友提示 -->
+  <view class="gift-tip">
+    <text>不想使用订单？</text>
+    <text class="gift-link" bindtap="giftToFriend">赠送好友</text>
+    <text>错过优惠很可惜，试试赠送给好友</text>
+  </view>
+
+  <!-- 退款原因 -->
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">退款原因 <text class="required">*</text></text>
+      <view class="reason-selector" bindtap="openReasonSelector">
+        <text class="selected-reason">{{selectedReason || '请至少选择一项'}}</text>
+        <text class="arrow-icon">→</text>
+      </view>
+    </view>
+
+    <!-- 退款份数 -->
+    <view class="form-item">
+      <text class="form-label">退款份数</text>
+      <view class="quantity-selector">
+        <view class="quantity-btn minus" bindtap="decreaseQuantity" disabled="{{refundQuantity <= 1}}">-</view>
+        <text class="quantity-value">{{refundQuantity}}</text>
+        <view class="quantity-btn plus" bindtap="increaseQuantity" disabled="{{refundQuantity >= maxRefundQuantity}}">+</view>
+      </view>
+    </view>
+
+    <!-- 退款总次数 -->
+    <view class="form-item">
+      <text class="form-label">退款总次数</text>
+      <text class="total-times">{{maxRefundQuantity}}次</text>
+    </view>
+
+    <!-- 退款金额 -->
+    <view class="form-item">
+      <text class="form-label">退款金额</text>
+      <view class="amount-container">
+        <text class="amount-value">¥{{refundAmount}}</text>
+        <text class="amount-desc" bindtap="showAmountCalculation">查看金额计算</text>
+      </view>
+    </view>
+
+    <!-- 退款方式 -->
+    <view class="form-item">
+      <text class="form-label">退款方式</text>
+      <text class="refund-method">原路退回</text>
+    </view>
+
+    <!-- 退款说明 -->
+    <view class="form-item">
+      <text class="form-label">退款说明</text>
+      <textarea class="description-input" placeholder="请输入退款说明" value="{{description}}" bindinput="onDescriptionInput" maxlength="500" auto-height></textarea>
+      <text class="word-count">{{description.length}}/500</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <text>申请退款后不可取消，钱款预期1-3个自然日到账</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitRefund" disabled="{{!canSubmit}}">退款金额 ¥{{refundAmount}}</button>
+  </view>
+</view>
+
+<!-- 退款原因弹窗 -->
+<view class="reason-modal" wx:if="{{showReasonModal}}">
+  <view class="modal-mask"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">选择退款原因</text>
+      <view class="modal-close" bindtap="closeReasonModal">×</view>
+    </view>
+    <view class="modal-body">
+      <view class="reason-item" wx:for="{{refundReasons}}" wx:key="value" bindtap="selectReason" data-reason="{{item.value}}" data-label="{{item.label}}">
+        <text class="reason-text">{{item.label}}</text>
+        <view class="reason-check" wx:if="{{selectedReasonValue === item.value}}">✓</view>
+      </view>
+    </view>
+  </view>
+</view>
+<view class="refund-container">
+  <!-- 订单信息 -->
+  <view class="order-section">
+    <view class="section-title">订单信息</view>
+    <view class="order-card">
+      <view class="product-info">
+        <image class="product-image" src="{{orderDetail.productImage}}" mode="aspectFill"></image>
+        <view class="product-details">
+          <text class="product-name">{{orderDetail.productName}}</text>
+          <text class="product-spec">规格：{{orderDetail.productSpec}}</text>
+          <view class="price-quantity">
+            <text class="price">¥{{orderDetail.price}}</text>
+            <text class="quantity">x{{orderDetail.quantity}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="order-info">
+        <text class="order-id">订单号：{{orderDetail.id}}</text>
+        <text class="order-time">下单时间：{{orderDetail.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款类型 -->
+  <view class="refund-type-section">
+    <view class="section-title">退款类型</view>
+    <view class="type-list">
+      <view class="type-item {{refundType === 'refund' ? 'selected' : ''}}" 
+            bindtap="selectRefundType" data-type="refund">
+        <view class="type-icon">💰</view>
+        <view class="type-info">
+          <text class="type-name">仅退款</text>
+          <text class="type-desc">商品未收到，申请退款</text>
+        </view>
+        <view class="type-radio">
+          <view class="radio {{refundType === 'refund' ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+      
+      <view class="type-item {{refundType === 'refund_return' ? 'selected' : ''}}" 
+            bindtap="selectRefundType" data-type="refund_return">
+        <view class="type-icon">📦</view>
+        <view class="type-info">
+          <text class="type-name">退款退货</text>
+          <text class="type-desc">商品已收到，申请退款并退货</text>
+        </view>
+        <view class="type-radio">
+          <view class="radio {{refundType === 'refund_return' ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款原因 -->
+  <view class="reason-section">
+    <view class="section-title">退款原因</view>
+    <view class="reason-list">
+      <view class="reason-item {{selectedReason === item.value ? 'selected' : ''}}" 
+            wx:for="{{refundReasons}}" wx:key="value"
+            bindtap="selectReason" data-reason="{{item.value}}">
+        <text class="reason-text">{{item.label}}</text>
+        <view class="reason-radio">
+          <view class="radio {{selectedReason === item.value ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款金额 -->
+  <view class="amount-section">
+    <view class="section-title">退款金额</view>
+    <view class="amount-card">
+      <view class="amount-info">
+        <text class="amount-label">退款金额</text>
+        <text class="amount-value">¥{{refundAmount}}</text>
+      </view>
+      <view class="amount-desc">
+        <text>订单总金额：¥{{orderDetail.total}}</text>
+        <text wx:if="{{refundType === 'refund_return'}}">（含运费）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 问题描述 -->
+  <view class="description-section">
+    <view class="section-title">问题描述</view>
+    <view class="description-card">
+      <textarea class="description-input" 
+                placeholder="请详细描述您遇到的问题，以便我们更好地为您处理..."
+                value="{{description}}"
+                bindinput="onDescriptionInput"
+                maxlength="500"
+                auto-height></textarea>
+      <view class="word-count">{{description.length}}/500</view>
+    </view>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="upload-section">
+    <view class="section-title">上传凭证（选填）</view>
+    <view class="upload-card">
+      <view class="upload-tips">
+        <text>请上传相关图片凭证，如商品损坏、包装破损等</text>
+      </view>
+      <view class="upload-list">
+        <view class="upload-item" wx:for="{{uploadedImages}}" wx:key="index">
+          <image class="upload-image" src="{{item}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{uploadedImages.length < 3}}">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="contact-section">
+    <view class="section-title">联系方式</view>
+    <view class="contact-card">
+      <view class="contact-item">
+        <text class="contact-label">联系电话</text>
+        <input class="contact-input" 
+               placeholder="请输入您的联系电话"
+               value="{{contactPhone}}"
+               bindinput="onPhoneInput"
+               type="number"></input>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">微信号</text>
+        <input class="contact-input" 
+               placeholder="请输入您的微信号（选填）"
+               value="{{contactWechat}}"
+               bindinput="onWechatInput"></input>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退款说明 -->
+  <view class="notice-section">
+    <view class="notice-card">
+      <view class="notice-title">退款说明</view>
+      <view class="notice-content">
+        <text class="notice-item">• 退款将在1-3个工作日内处理完成</text>
+        <text class="notice-item">• 退款将原路返回至您的支付账户</text>
+        <text class="notice-item" wx:if="{{refundType === 'refund_return'}}">• 退货商品请保持原包装完整</text>
+        <text class="notice-item" wx:if="{{refundType === 'refund_return'}}">• 退货运费由买家承担</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="bottom-actions">
+    <button class="submit-btn" bindtap="submitRefund" disabled="{{!canSubmit}}">
+      提交申请
+    </button>
+  </view>
+</view>
+
+
+
+
+
+
+
+

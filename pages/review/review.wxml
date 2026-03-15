@@ -1,0 +1,23 @@
+<view class="review-container">
+  <view class="top-bar">
+    <button class="back-btn" bindtap="goHome">返回首页</button>
+    <button class="refresh-btn" bindtap="onRefresh">刷新</button>
+    <view class="welcome">欢迎来到方案评审页面</view>
+  </view>
+  <view class="page-header">方案评审</view>
+  <view class="page-desc">专业团队为您的水体治理方案提供科学评审与优化建议。</view>
+  <view class="section">
+    <view class="section-title">评审流程</view>
+    <view class="section-list">
+      <view class="section-item">• 方案材料提交</view>
+      <view class="section-item">• 专家团队评审</view>
+      <view class="section-item">• 评审报告与优化建议</view>
+    </view>
+  </view>
+  <view class="section">
+    <view class="section-title">提交评审</view>
+    <view class="section-list">
+      <view class="section-item">请将您的方案材料发送至客服，我们将尽快安排评审。</view>
+    </view>
+  </view>
+</view> 

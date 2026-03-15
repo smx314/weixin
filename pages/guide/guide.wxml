@@ -1,0 +1,269 @@
+<!--miniprogram/pages/guide/guide.wxml-->
+<view class="page-container">
+  <!-- 背景装饰 -->
+  <view class="background-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
+  </view>
+
+  <scroll-view class="guide-container" scroll-y="true">
+    <!-- 页面头部 -->
+    <view class="page-header">
+      <view class="header-content">
+        <text class="page-title">使用指南</text>
+        <text class="page-subtitle">全面的技术指导与操作说明</text>
+      </view>
+      <view class="header-actions">
+        <button class="action-btn" bindtap="goHome">
+          <text class="btn-icon">🏠</text>
+          <text class="btn-text">首页</text>
+        </button>
+        <button class="action-btn" bindtap="onRefresh">
+          <text class="btn-icon">🔄</text>
+          <text class="btn-text">刷新</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 快速导航 -->
+    <view class="quick-nav-section">
+      <view class="section-title">
+        <text class="title-text">快速导航</text>
+        <view class="title-decoration"></view>
+      </view>
+      <view class="quick-nav-grid">
+        <view class="nav-item" bindtap="scrollToSection" data-section="installation">
+          <view class="nav-icon-container">
+            <text class="nav-icon">🔧</text>
+          </view>
+          <text class="nav-label">设备安装</text>
+        </view>
+        <view class="nav-item" bindtap="scrollToSection" data-section="operation">
+          <view class="nav-icon-container">
+            <text class="nav-icon">⚙️</text>
+          </view>
+          <text class="nav-label">操作指南</text>
+        </view>
+        <view class="nav-item" bindtap="scrollToSection" data-section="maintenance">
+          <view class="nav-icon-container">
+            <text class="nav-icon">🛠️</text>
+          </view>
+          <text class="nav-label">维护保养</text>
+        </view>
+        <view class="nav-item" bindtap="scrollToSection" data-section="troubleshooting">
+          <view class="nav-icon-container">
+            <text class="nav-icon">🔍</text>
+          </view>
+          <text class="nav-label">故障排查</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 设备安装指南 -->
+    <view class="card guide-section" id="installation">
+      <view class="card-header">
+        <text class="card-title">设备安装指南</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="guide-steps">
+          <view class="step-item" wx:for="{{installationSteps}}" wx:key="index">
+            <view class="step-number">{{index + 1}}</view>
+            <view class="step-content">
+              <text class="step-title">{{item.title}}</text>
+              <text class="step-desc">{{item.description}}</text>
+              <view class="step-tips" wx:if="{{item.tips}}">
+                <text class="tips-label">💡 提示：</text>
+                <text class="tips-text">{{item.tips}}</text>
+              </view>
+            </view>
+            <view class="step-action" wx:if="{{item.hasVideo}}">
+              <button class="video-btn" bindtap="playVideo" data-video="{{item.videoId}}">
+                <text class="video-icon">▶️</text>
+                <text class="video-text">观看视频</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作指南 -->
+    <view class="card guide-section" id="operation">
+      <view class="card-header">
+        <text class="card-title">操作指南</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="operation-categories">
+          <view class="category-item" wx:for="{{operationCategories}}" wx:key="index" bindtap="toggleCategory" data-index="{{index}}">
+            <view class="category-header">
+              <view class="category-icon-container">
+                <text class="category-icon">{{item.icon}}</text>
+              </view>
+              <view class="category-info">
+                <text class="category-title">{{item.title}}</text>
+                <text class="category-desc">{{item.description}}</text>
+              </view>
+              <view class="category-toggle">
+                <text class="toggle-arrow {{expandedCategory === index ? 'expanded' : ''}}">▼</text>
+              </view>
+            </view>
+            <view class="category-content {{expandedCategory === index ? 'expanded' : ''}}">
+              <view class="operation-list">
+                <view class="operation-item" wx:for="{{item.operations}}" wx:key="opIndex" wx:for-item="operation">
+                  <view class="operation-header">
+                    <text class="operation-title">{{operation.name}}</text>
+                    <view class="operation-difficulty difficulty-{{operation.difficulty}}">
+                      <text class="difficulty-text">{{operation.difficultyText}}</text>
+                    </view>
+                  </view>
+                  <text class="operation-desc">{{operation.description}}</text>
+                  <view class="operation-actions">
+                    <button class="action-btn-small" bindtap="viewDetails" data-operation="{{operation.id}}">
+                      <text class="action-icon">📖</text>
+                      <text class="action-text">详细步骤</text>
+                    </button>
+                    <button class="action-btn-small" wx:if="{{operation.hasDemo}}" bindtap="viewDemo" data-demo="{{operation.demoId}}">
+                      <text class="action-icon">🎬</text>
+                      <text class="action-text">演示</text>
+                    </button>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 维护保养 -->
+    <view class="card guide-section" id="maintenance">
+      <view class="card-header">
+        <text class="card-title">维护保养</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="maintenance-schedule">
+          <view class="schedule-header">
+            <text class="schedule-title">保养计划</text>
+            <button class="schedule-btn" bindtap="downloadSchedule">
+              <text class="schedule-icon">📅</text>
+              <text class="schedule-text">下载计划表</text>
+            </button>
+          </view>
+          <view class="schedule-list">
+            <view class="schedule-item" wx:for="{{maintenanceSchedule}}" wx:key="index">
+              <view class="schedule-period">
+                <text class="period-text">{{item.period}}</text>
+                <view class="period-indicator {{item.urgency}}"></view>
+              </view>
+              <view class="schedule-content">
+                <text class="schedule-task">{{item.task}}</text>
+                <text class="schedule-desc">{{item.description}}</text>
+                <view class="schedule-tags">
+                  <text class="schedule-tag" wx:for="{{item.tags}}" wx:key="tagIndex">{{item}}</text>
+                </view>
+              </view>
+              <view class="schedule-action">
+                <button class="check-btn" bindtap="markCompleted" data-task="{{item.id}}">
+                  <text class="check-icon">✓</text>
+                </button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 故障排查 -->
+    <view class="card guide-section" id="troubleshooting">
+      <view class="card-header">
+        <text class="card-title">故障排查</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="troubleshooting-search">
+          <view class="search-container">
+            <input class="search-input" placeholder="描述您遇到的问题..." value="{{searchKeyword}}" bindinput="onSearchInput" />
+            <button class="search-btn" bindtap="searchProblems">
+              <text class="search-icon">🔍</text>
+            </button>
+          </view>
+        </view>
+        <view class="problem-categories">
+          <view class="problem-category" wx:for="{{problemCategories}}" wx:key="index">
+            <view class="problem-header">
+              <text class="problem-title">{{item.category}}</text>
+              <text class="problem-count">{{item.problems.length}}个问题</text>
+            </view>
+            <view class="problem-list">
+              <view class="problem-item" wx:for="{{item.problems}}" wx:key="problemIndex" wx:for-item="problem" bindtap="viewSolution" data-problem="{{problem.id}}">
+                <view class="problem-info">
+                  <text class="problem-name">{{problem.title}}</text>
+                  <text class="problem-desc">{{problem.description}}</text>
+                </view>
+                <view class="problem-meta">
+                  <view class="problem-severity severity-{{problem.severity}}">
+                    <text class="severity-text">{{problem.severityText}}</text>
+                  </view>
+                  <text class="problem-arrow">→</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 常用工具 -->
+    <view class="card tools-section">
+      <view class="card-header">
+        <text class="card-title">常用工具</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="tools-grid">
+          <view class="tool-item" wx:for="{{commonTools}}" wx:key="index" bindtap="useTool" data-tool="{{item.id}}">
+            <view class="tool-icon-container">
+              <text class="tool-icon">{{item.icon}}</text>
+            </view>
+            <text class="tool-name">{{item.name}}</text>
+            <text class="tool-desc">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系支持 -->
+    <view class="card support-section">
+      <view class="card-header">
+        <text class="card-title">需要帮助？</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="support-content">
+          <text class="support-text">如果您在使用过程中遇到问题，我们的技术团队随时为您提供支持</text>
+          <view class="support-actions">
+            <button class="support-btn primary" bindtap="contactSupport">
+              <text class="support-icon">💬</text>
+              <text class="support-text">联系技术支持</text>
+            </button>
+            <button class="support-btn secondary" bindtap="viewFAQ">
+              <text class="support-icon">❓</text>
+              <text class="support-text">查看常见问题</text>
+            </button>
+            <button class="support-btn secondary" bindtap="submitFeedback">
+              <text class="support-icon">📝</text>
+              <text class="support-text">提交反馈</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

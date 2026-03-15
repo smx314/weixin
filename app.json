@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/allproducts/allproducts",
+    "pages/order/order",
+    "pages/mine/mine",
+    "pages/contact/contact",
+    "pages/cart/cart",
+    "pages/product/product",
+    "pages/checkout/checkout",
+    "pages/auth/auth",
+    "pages/design/design",
+    "pages/review/review",
+    "pages/guide/guide",
+    "pages/coupons/coupons",
+    "pages/address/address",
+    "pages/settings/settings",
+    "pages/about/about",
+    "pages/payment/payment",
+    "pages/order-detail/order-detail",
+    "pages/refund/refund",
+    "pages/refund-list/refund-list",
+    "pages/search-result/search-result",
+    "pages/experience/experience"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "智净环保",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#888888",
+    "selectedColor": "#007aff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tab_home.png",
+        "selectedIconPath": "assets/tab_home_selected.png"
+      },
+      {
+        "pagePath": "pages/allproducts/allproducts",
+        "text": "全部商品",
+        "iconPath": "assets/cart_icon.png",
+        "selectedIconPath": "assets/cart_icon.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "assets/tab_order.png",
+        "selectedIconPath": "assets/tab_order_selected.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab_mine.png",
+        "selectedIconPath": "assets/tab_mine_selected.png"
+      },
+      {
+        "pagePath": "pages/contact/contact",
+        "text": "联系客服",
+        "iconPath": "assets/tab_contact.png",
+        "selectedIconPath": "assets/tab_contact_selected.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

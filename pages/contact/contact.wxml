@@ -1,0 +1,231 @@
+<!--pages/contact/contact.wxml-->
+<view class="page-container">
+  <!-- 背景装饰 -->
+  <view class="background-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
+  </view>
+
+  <scroll-view class="contact-container" scroll-y="true">
+    <!-- 页面头部 -->
+    <view class="page-header">
+      <view class="header-content">
+        <text class="page-title">联系我们</text>
+        <text class="page-subtitle">专业团队为您提供7×24小时服务</text>
+      </view>
+      <view class="status-indicator">
+        <view class="status-dot"></view>
+        <text class="status-text">在线服务中</text>
+      </view>
+    </view>
+
+    <!-- 快速联系方式 -->
+    <view class="quick-contact-section">
+      <view class="section-title">
+        <text class="title-text">快速联系</text>
+        <view class="title-decoration"></view>
+      </view>
+      <view class="quick-contact-grid">
+        <view class="quick-contact-item" bindtap="makePhoneCall">
+          <view class="contact-icon-container phone">
+            <text class="contact-icon">📞</text>
+          </view>
+          <text class="contact-label">电话咨询</text>
+          <text class="contact-desc">即时通话</text>
+        </view>
+        <view class="quick-contact-item" bindtap="openOnlineChat">
+          <view class="contact-icon-container chat">
+            <text class="contact-icon">💬</text>
+          </view>
+          <text class="contact-label">在线客服</text>
+          <text class="contact-desc">实时对话</text>
+        </view>
+        <view class="quick-contact-item" bindtap="copyWeChat">
+          <view class="contact-icon-container wechat">
+            <text class="contact-icon">📱</text>
+          </view>
+          <text class="contact-label">微信客服</text>
+          <text class="contact-desc">添加好友</text>
+        </view>
+        <view class="quick-contact-item" bindtap="sendEmail">
+          <view class="contact-icon-container email">
+            <text class="contact-icon">📧</text>
+          </view>
+          <text class="contact-label">邮件支持</text>
+          <text class="contact-desc">详细咨询</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系信息详情 -->
+    <view class="card contact-details">
+      <view class="card-header">
+        <text class="card-title">联系信息</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="contact-info-list">
+          <view class="contact-info-item">
+            <view class="info-icon-container">
+              <text class="info-icon">📞</text>
+            </view>
+            <view class="info-content">
+              <text class="info-title">客服热线</text>
+              <text class="info-value">400-888-8888</text>
+              <text class="info-desc">技术支持、产品咨询</text>
+            </view>
+            <view class="info-action" bindtap="makePhoneCall">
+              <text class="action-btn">拨打</text>
+            </view>
+          </view>
+          <view class="contact-info-item">
+            <view class="info-icon-container">
+              <text class="info-icon">⏰</text>
+            </view>
+            <view class="info-content">
+              <text class="info-title">服务时间</text>
+              <text class="info-value">7×24小时</text>
+              <text class="info-desc">全年无休，随时为您服务</text>
+            </view>
+            <view class="info-status">
+              <text class="status-badge online">在线</text>
+            </view>
+          </view>
+          <view class="contact-info-item">
+            <view class="info-icon-container">
+              <text class="info-icon">💬</text>
+            </view>
+            <view class="info-content">
+              <text class="info-title">微信客服</text>
+              <text class="info-value">junjiexinwu_kefu</text>
+              <text class="info-desc">扫码或搜索添加客服</text>
+            </view>
+            <view class="info-action" bindtap="copyWeChat">
+              <text class="action-btn">复制</text>
+            </view>
+          </view>
+          <view class="contact-info-item">
+            <view class="info-icon-container">
+              <text class="info-icon">📧</text>
+            </view>
+            <view class="info-content">
+              <text class="info-title">邮箱支持</text>
+              <text class="info-value">support@songshi.com</text>
+              <text class="info-desc">详细问题描述和文件发送</text>
+            </view>
+            <view class="info-action" bindtap="sendEmail">
+              <text class="action-btn">发送</text>
+            </view>
+          </view>
+          <view class="contact-info-item">
+            <view class="info-icon-container">
+              <text class="info-icon">📍</text>
+            </view>
+            <view class="info-content">
+              <text class="info-title">公司地址</text>
+              <text class="info-value">北京市朝阳区科技园区</text>
+              <text class="info-desc">欢迎预约实地参观</text>
+            </view>
+            <view class="info-action" bindtap="viewLocation">
+              <text class="action-btn">导航</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 在线客服入口 -->
+    <view class="online-service-section">
+      <button class="online-chat-btn" open-type="contact" bindtap="openOnlineChat">
+        <view class="chat-icon-container">
+          <text class="chat-icon">🗨️</text>
+          <view class="chat-pulse"></view>
+        </view>
+        <view class="chat-content">
+          <text class="chat-title">在线客服</text>
+          <text class="chat-desc">专业技术团队实时响应</text>
+        </view>
+        <text class="chat-arrow">→</text>
+      </button>
+    </view>
+
+    <!-- 常见问题 -->
+    <view class="card faq-section">
+      <view class="card-header">
+        <text class="card-title">常见问题</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="faq-list">
+          <view class="faq-item" wx:for="{{faqList}}" wx:key="index">
+            <view class="question-bar" bindtap="toggleFaq" data-index="{{index}}">
+              <view class="question-content">
+                <text class="question-number">{{index + 1}}</text>
+                <text class="question-text">{{item.q}}</text>
+              </view>
+              <view class="question-toggle">
+                <text class="arrow {{openedFaqIndex === index ? 'expanded' : ''}}">▼</text>
+              </view>
+            </view>
+            <view class="answer-content {{openedFaqIndex === index ? 'expanded' : ''}}">
+              <text class="answer-text">{{item.a}}</text>
+              <view class="answer-actions" wx:if="{{openedFaqIndex === index}}">
+                <text class="helpful-text">这个回答对您有帮助吗？</text>
+                <view class="helpful-buttons">
+                  <button class="helpful-btn yes" bindtap="markHelpful" data-index="{{index}}" data-helpful="true">👍 有帮助</button>
+                  <button class="helpful-btn no" bindtap="markHelpful" data-index="{{index}}" data-helpful="false">👎 没帮助</button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="faq-footer">
+          <text class="faq-footer-text">没有找到您要的答案？</text>
+          <button class="contact-support-btn" bindtap="contactSupport">联系技术支持</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 反馈建议 -->
+    <view class="card feedback-section">
+      <view class="card-header">
+        <text class="card-title">意见反馈</text>
+        <view class="header-decoration"></view>
+      </view>
+      <view class="card-body">
+        <view class="feedback-form">
+          <view class="form-item">
+            <text class="form-label">反馈类型</text>
+            <view class="feedback-types">
+              <view class="type-item {{selectedFeedbackType === 'bug' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="bug">
+                <text class="type-icon">🐛</text>
+                <text class="type-text">问题反馈</text>
+              </view>
+              <view class="type-item {{selectedFeedbackType === 'suggestion' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="suggestion">
+                <text class="type-icon">💡</text>
+                <text class="type-text">功能建议</text>
+              </view>
+              <view class="type-item {{selectedFeedbackType === 'praise' ? 'active' : ''}}" bindtap="selectFeedbackType" data-type="praise">
+                <text class="type-icon">👍</text>
+                <text class="type-text">表扬建议</text>
+              </view>
+            </view>
+          </view>
+          <view class="form-item">
+            <text class="form-label">详细描述</text>
+            <textarea class="feedback-textarea" placeholder="请详细描述您的问题或建议..." value="{{feedbackContent}}" bindinput="onFeedbackInput" maxlength="500"></textarea>
+            <text class="char-count">{{feedbackContent.length}}/500</text>
+          </view>
+          <button class="submit-feedback-btn" bindtap="submitFeedback" disabled="{{!feedbackContent.trim()}}">
+            <text class="submit-icon">📤</text>
+            提交反馈
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区域 -->
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

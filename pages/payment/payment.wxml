@@ -1,0 +1,147 @@
+<!--pages/payment/payment.wxml-->
+<view class="payment-container">
+  <!-- 背景装饰 -->
+  <view class="background-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
+  </view>
+
+  <!-- 支付金额 -->
+  <view class="amount-section">
+    <view class="amount-card">
+      <view class="amount-header">
+        <text class="amount-label">支付金额</text>
+        <view class="amount-icon">💳</view>
+      </view>
+      <text class="amount-value">¥{{paymentInfo.amount}}</text>
+      <text class="amount-desc">{{paymentInfo.desc}}</text>
+      <view class="amount-decoration"></view>
+    </view>
+  </view>
+
+  <!-- 支付方式 -->
+  <view class="payment-methods">
+    <view class="section-title">选择支付方式</view>
+    <view class="method-list">
+      <view class="method-item {{selectedMethod === 'wechat' ? 'selected' : ''}}" bindtap="selectMethod" data-method="wechat">
+        <view class="method-info">
+          <view class="method-icon">💳</view>
+          <view class="method-details">
+            <text class="method-name">微信支付</text>
+            <text class="method-desc">推荐使用微信支付</text>
+          </view>
+        </view>
+        <view class="method-radio">
+          <view class="radio {{selectedMethod === 'wechat' ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+
+      <view class="method-item {{selectedMethod === 'alipay' ? 'selected' : ''}}" bindtap="selectMethod" data-method="alipay">
+        <view class="method-info">
+          <view class="method-icon">💰</view>
+          <view class="method-details">
+            <text class="method-name">支付宝</text>
+            <text class="method-desc">使用支付宝支付</text>
+          </view>
+        </view>
+        <view class="method-radio">
+          <view class="radio {{selectedMethod === 'alipay' ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+
+      <view class="method-item {{selectedMethod === 'balance' ? 'selected' : ''}}" bindtap="selectMethod" data-method="balance">
+        <view class="method-info">
+          <view class="method-icon">🏦</view>
+          <view class="method-details">
+            <text class="method-name">余额支付</text>
+            <text class="method-desc">可用余额：¥{{userBalance}}</text>
+          </view>
+        </view>
+        <view class="method-radio">
+          <view class="radio {{selectedMethod === 'balance' ? 'checked' : ''}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info">
+    <view class="section-title">订单信息</view>
+    <view class="info-list">
+      <view class="info-item">
+        <text class="label">订单号</text>
+        <text class="value">{{paymentInfo.orderId}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">商品名称</text>
+        <text class="value">{{paymentInfo.productName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">商品规格</text>
+        <text class="value">{{paymentInfo.productSpec}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">数量</text>
+        <text class="value">{{paymentInfo.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="coupon-section" wx:if="{{availableCoupons.length > 0}}">
+    <view class="section-title">优惠券</view>
+    <view class="coupon-selector" bindtap="showCouponSelector">
+      <view class="coupon-info">
+        <text class="coupon-label">选择优惠券</text>
+        <text class="coupon-value" wx:if="{{selectedCoupon.id}}">-¥{{selectedCoupon.amount}}</text>
+        <text class="coupon-value" wx:else>未使用</text>
+      </view>
+      <view class="coupon-arrow">></view>
+    </view>
+  </view>
+
+  <!-- 支付按钮 -->
+  <view class="bottom-actions">
+    <view class="payment-summary">
+      <text class="summary-label">实付金额</text>
+      <text class="summary-amount">¥{{finalAmount}}</text>
+    </view>
+    <button class="pay-btn" bindtap="confirmPayment" disabled="{{!selectedMethod}}">
+      立即支付 ¥{{finalAmount}}
+    </button>
+  </view>
+
+  <!-- 优惠券选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showCouponModal}}" bindtap="closeCouponModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">选择优惠券</text>
+        <text class="close-btn" bindtap="closeCouponModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="coupon-list">
+          <view class="coupon-item {{selectedCoupon.id === item.id ? 'selected' : ''}}" 
+                wx:for="{{availableCoupons}}" wx:key="id" 
+                bindtap="selectCoupon" data-coupon="{{item}}">
+            <view class="coupon-left">
+              <text class="coupon-amount">¥{{item.amount}}</text>
+              <text class="coupon-condition">满{{item.condition}}可用</text>
+            </view>
+            <view class="coupon-right">
+              <text class="coupon-title">{{item.title}}</text>
+              <text class="coupon-desc">{{item.description}}</text>
+            </view>
+            <view class="coupon-radio">
+              <view class="radio {{selectedCoupon.id === item.id ? 'checked' : ''}}"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn cancel" bindtap="closeCouponModal">取消</button>
+        <button class="btn confirm" bindtap="confirmCoupon">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

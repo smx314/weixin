@@ -1,0 +1,443 @@
+<!--settings.wxml-->
+<view class="settings-container">
+  <!-- 背景装饰 -->
+  <view class="background-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
+  </view>
+
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="navbar-center">
+      <text class="navbar-title">设置</text>
+    </view>
+    <view class="navbar-right">
+      <view class="search-icon" bindtap="searchSettings">
+        <text class="icon">🔍</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-info-card">
+    <view class="user-avatar-container">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/assets/contact_avatar.png'}}" mode="aspectFill"/>
+      <view class="avatar-border"></view>
+    </view>
+    <view class="user-details">
+      <text class="user-name">{{userInfo.nickName || '微信用户'}}</text>
+      <text class="user-level">{{userInfo.level || 'VIP会员'}}</text>
+    </view>
+    <view class="edit-profile-btn" bindtap="editProfile">
+      <text class="edit-icon">✏️</text>
+    </view>
+  </view>
+
+  <!-- 设置列表 -->
+  <scroll-view class="settings-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+    <!-- 账户与安全 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">账户与安全</text>
+        <view class="section-icon">🔐</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item" bindtap="editProfile">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">👤</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">个人资料</text>
+              <text class="item-desc">管理您的个人信息</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{userInfo.nickName || '未设置'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="changePassword">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🔒</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">修改密码</text>
+              <text class="item-desc">定期更换密码保护账户安全</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="bindPhone">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📱</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">绑定手机</text>
+              <text class="item-desc">用于账户验证和找回密码</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{userInfo.phone || '未绑定'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="bindEmail">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📧</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">绑定邮箱</text>
+              <text class="item-desc">接收重要通知和账单</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{userInfo.email || '未绑定'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 通知与提醒 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">通知与提醒</text>
+        <view class="section-icon">🔔</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📢</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">推送通知</text>
+              <text class="item-desc">接收订单状态和活动信息</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <switch checked="{{settings.pushNotification}}" 
+                    bindchange="togglePushNotification" 
+                    color="#00ffff"/>
+          </view>
+        </view>
+        
+        <view class="settings-item">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📬</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">邮件通知</text>
+              <text class="item-desc">重要信息通过邮件发送</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <switch checked="{{settings.emailNotification}}" 
+                    bindchange="toggleEmailNotification" 
+                    color="#00ffff"/>
+          </view>
+        </view>
+        
+        <view class="settings-item">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">💬</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">短信通知</text>
+              <text class="item-desc">验证码和重要提醒</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <switch checked="{{settings.smsNotification}}" 
+                    bindchange="toggleSmsNotification" 
+                    color="#00ffff"/>
+          </view>
+        </view>
+        
+        <view class="settings-item">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🎵</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">声音提醒</text>
+              <text class="item-desc">消息到达时播放提示音</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <switch checked="{{settings.soundNotification}}" 
+                    bindchange="toggleSoundNotification" 
+                    color="#00ffff"/>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 隐私与安全 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">隐私与安全</text>
+        <view class="section-icon">🛡️</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">👁️</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">隐私模式</text>
+              <text class="item-desc">隐藏个人信息和购买记录</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <switch checked="{{settings.privacyMode}}" 
+                    bindchange="togglePrivacyMode" 
+                    color="#00ffff"/>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="dataUsage">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📊</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">数据使用</text>
+              <text class="item-desc">查看和管理数据使用情况</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="locationSettings">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📍</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">位置服务</text>
+              <text class="item-desc">管理位置信息的使用权限</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{settings.locationEnabled ? '已开启' : '已关闭'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 应用设置 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">应用设置</text>
+        <view class="section-icon">⚙️</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item" bindtap="themeSettings">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🎨</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">主题设置</text>
+              <text class="item-desc">选择您喜欢的界面主题</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{settings.theme || '科技蓝'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="languageSettings">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🌐</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">语言设置</text>
+              <text class="item-desc">选择应用显示语言</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{settings.language || '简体中文'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="clearCache">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🗑️</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">清除缓存</text>
+              <text class="item-desc">释放存储空间，提升运行速度</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">{{cacheSize || '12.5MB'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="checkUpdate">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🔄</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">检查更新</text>
+              <text class="item-desc">获取最新功能和安全修复</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="item-value">v{{appVersion || '1.0.0'}}</text>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 帮助与支持 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">帮助与支持</text>
+        <view class="section-icon">❓</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item" bindtap="helpCenter">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📚</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">帮助中心</text>
+              <text class="item-desc">常见问题和使用指南</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="feedback">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">💭</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">意见反馈</text>
+              <text class="item-desc">告诉我们您的想法和建议</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="contactService">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🎧</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">联系客服</text>
+              <text class="item-desc">7x24小时在线服务</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <view class="online-status">在线</view>
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关于应用 -->
+    <view class="settings-section">
+      <view class="section-header">
+        <text class="section-title">关于应用</text>
+        <view class="section-icon">ℹ️</view>
+      </view>
+      <view class="settings-group">
+        <view class="settings-item" bindtap="about">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">🏢</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">关于我们</text>
+              <text class="item-desc">了解我们的团队和使命</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="privacyPolicy">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📄</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">隐私政策</text>
+              <text class="item-desc">我们如何保护您的隐私</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+        
+        <view class="settings-item" bindtap="userAgreement">
+          <view class="item-left">
+            <view class="item-icon-container">
+              <text class="item-icon">📋</text>
+            </view>
+            <view class="item-info">
+              <text class="item-title">用户协议</text>
+              <text class="item-desc">使用条款和服务协议</text>
+            </view>
+          </view>
+          <view class="item-right">
+            <text class="arrow">→</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部间距 -->
+    <view class="bottom-spacing"></view>
+  </scroll-view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <view class="logout-btn" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>
